@@ -58,3 +58,9 @@ p, li { max-width: 68ch; }
 .kurz h2 { margin-top: 20px; }
 .kurz ul { padding-left: 20px; }
 .kurz li { margin: 6px 0; }
+
+/* Widerruf: Knopf zum Formular */
+.widerruf-knopf { margin: 28px 0 32px; display: grid; gap: 10px; justify-items: start; }
+.widerruf-knopf p { margin: 0; color: var(--muted); font-size: 15px; }
+.btn--gross { min-height: 56px; padding: 0 32px; font-size: 18px; }
+.recht h3 { margin-top: 28px; }
