@@ -8,3 +8,13 @@ main > section.section.section:not([data-moment]) > .wrap { height: auto; min-he
 main > section.section.section:not([data-moment]):has(> .wrap) { grid-template-rows: auto; }
 main > section.section.section.g2:not([data-moment]) > .wrap,
 main > section.section.section.g2m:not([data-moment]) > .wrap { grid-template-rows: auto; row-gap: var(--s-6); align-content: start; }
+
+/* Abstände enger, vor allem auf dem Handy (Abschnitte teilen sich dieselbe helle Fläche) */
+main > section.section.section:not([data-moment]) {
+  padding-top: clamp(28px, 4vw, 64px); padding-bottom: clamp(28px, 4vw, 64px);
+}
+/* Schlussbereich: so hoch wie sein Inhalt */
+footer.closing.closing { height: auto; min-height: 0; padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(28px, 4vw, 56px); }
+footer.closing.closing > .wrap { height: auto; min-height: 0; }
+footer.closing.closing:has(> .wrap) { grid-template-rows: auto; }
+footer.closing.closing > .wrap { grid-template-rows: auto auto; row-gap: var(--s-7); }
