@@ -114,6 +114,16 @@
   .ixi-preis { display: block; width: 100%; height: auto; border-radius: 32px; }
   .ixi-figur { width: min(100%, 460px); margin-inline: auto; display: block; }
 
+  .versionen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); width: 100%; max-width: 780px; margin-top: var(--s-5); text-align: left; }
+  .version { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); padding: var(--s-5); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); }
+  .version h2 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+  .version p { margin: 0; }
+  .version__stand { font-weight: 600; }
+  .version .btn { margin-top: auto; }
+  .version p + .btn, .version__stand + p + .btn { margin-top: var(--s-3); }
+  .version--bald { background: transparent; border-style: dashed; }
+  .version--bald p:not(.version__stand) { color: var(--muted); }
+  @media (max-width: 639px) { .versionen { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -152,8 +162,21 @@
         <a class="pill nur-verkauf" href="#preis"><span>3 Stunden kostenlos spielen</span><span class="muted">So geht's</span></a>
         <h1 id="hero-h">Das Einmaleins-Lernspiel für Klasse 2 bis 4</h1>
         <p class="hero__lead nur-fruehstart">Ixilotl macht aus dem Üben ein Spiel, das Kinder freiwillig spielen. Wer bis 30. November installiert, bekommt die Vollversion geschenkt. Keine Werbung, kein Abo.</p>
-        <p class="hero__lead nur-verkauf">Ixilotl macht aus dem Üben ein Spiel, das Kinder freiwillig spielen. 3 Stunden Spielzeit kostenlos mit allen Inhalten, danach 2,99 € einmalig. Keine Werbung, kein Abo. Für Android; die Version für iPhone und iPad ist für Mitte Januar geplant (ohne Zusage).</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.ixilotl.ixilotl">Bei Google Play laden<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#app">So sieht Ixilotl aus</a></div>
+        <p class="hero__lead nur-verkauf">Ixilotl macht aus dem Üben ein Spiel, das Kinder freiwillig spielen. Keine Werbung, kein Abo.</p>
+        <div class="versionen">
+          <section class="version" aria-labelledby="v-android">
+            <h2 id="v-android">Für Android</h2>
+            <p class="version__stand">Seit 1. Dezember im Google Play Store erhältlich.</p>
+            <p>3 Stunden kostenlos spielen, danach 2,99&nbsp;€ einmalig.</p>
+            <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.ixilotl.ixilotl">Bei Google Play laden<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </section>
+          <section class="version version--bald" aria-labelledby="v-ios">
+            <h2 id="v-ios">Für iPhone und iPad</h2>
+            <p class="version__stand">Noch in Bearbeitung.</p>
+            <p>Geplant: Mitte Januar 2027 (ohne Zusage).</p>
+          </section>
+        </div>
+        <div class="btn-row"><a class="btn btn--secondary" href="#app">So sieht Ixilotl aus</a></div>
       </div>
       <div class="hero__window phones"><picture><source media="(max-width: 639px)" srcset="images/hero-handys-mobil.webp" width="840" height="760"><img src="images/hero-handys.webp" srcset="images/hero-handys-1280.webp 1280w, images/hero-handys.webp 2560w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Drei Bildschirme der App: Ixis Unterwasserwelt, eine Aufgabe mit Ziffernblock und die Diamanten der letzten 7 Tage" width="2560" height="760" fetchpriority="high"></picture></div>
     </div></div>
