@@ -1,0 +1,10 @@
+/* Abschnitte der Startseite so hoch wie ihr Inhalt, nicht eine oder zwei Bildschirmhöhen.
+   Ausnahmen: der Hero (eigene Datei) und Abschnitte mit einem Moment (data-moment). */
+main > section.section.section:not([data-moment]) {
+  height: auto; min-height: 0;
+  padding-top: clamp(44px, 5.5vw, 76px); padding-bottom: clamp(44px, 5.5vw, 76px);
+}
+main > section.section.section:not([data-moment]) > .wrap { height: auto; min-height: 0; flex: 0 0 auto; }
+main > section.section.section:not([data-moment]):has(> .wrap) { grid-template-rows: auto; }
+main > section.section.section.g2:not([data-moment]) > .wrap,
+main > section.section.section.g2m:not([data-moment]) > .wrap { grid-template-rows: auto; row-gap: var(--s-6); align-content: start; }
