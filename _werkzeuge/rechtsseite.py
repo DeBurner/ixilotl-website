@@ -27,7 +27,7 @@ for pfad in sys.argv[1:]:
         zurueck, skip, laden = 'Zurück zu ixilotl.de', 'Zum Inhalt', 'Bei Google Play laden'
     kopf = f'''<a class="skip" href="#inhalt">{skip}</a>
 <header class="kopf"><div class="kopf__in">
-  <a class="logo" href="../"><img src="{tiefe}images/ixilotl-icon.png" alt="" width="32" height="32">Ixilotl</a>
+  <a class="logo" href="../"><img src="{tiefe}images/neu/ixi.png" alt="" width="32" height="32">Ixilotl</a>
   <a class="btn" href="https://play.google.com/store/apps/details?id=com.ixilotl.ixilotl">{laden}</a>
 </div></header>
 

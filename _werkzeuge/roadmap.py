@@ -188,8 +188,8 @@ def seite(sprache):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{e(t["titel"])}</title>
   <meta name="description" content="{e(t["desc"])}">
-  <link rel="icon" type="image/png" href="{t["pfad"]}images/ixilotl-icon.png">
-  <link rel="apple-touch-icon" href="{t["pfad"]}images/ixilotl-icon.png">
+  <link rel="icon" type="image/png" href="{t["pfad"]}images/neu/ixi.png">
+  <link rel="apple-touch-icon" href="{t["pfad"]}images/neu/ixi.png">
   <meta name="theme-color" content="#f6fafb">
   <link rel="canonical" href="{t["canon"]}">
   <link rel="alternate" hreflang="{t["alt_lang"]}" href="https://ixilotl.de{"/en" if t["alt_lang"] == "en" else ""}/roadmap/">
@@ -201,7 +201,7 @@ def seite(sprache):
 <body>
 <a class="skip" href="#inhalt">{e(t["skip"])}</a>
 <header class="kopf"><div class="kopf__in">
-  <a class="logo" href="{"../" if sprache == "de" else "../"}"><img src="{t["pfad"]}images/ixilotl-icon.png" alt="" width="32" height="32">Ixilotl</a>
+  <a class="logo" href="{"../" if sprache == "de" else "../"}"><img src="{t["pfad"]}images/neu/ixi.png" alt="" width="32" height="32">Ixilotl</a>
   <a class="btn" href="https://play.google.com/store/apps/details?id=com.ixilotl.ixilotl">{e(t["play"])}</a>
 </div></header>
 
