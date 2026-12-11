@@ -12,16 +12,16 @@ HALTE = [
     ("v08", "links", "fertig", "dunkel"),
     ("v09", "rechts", "fertig", "dunkel"),
     ("v091", "links", "jetzt", "dunkel"),
-    ("ixi", "rechts", "geplant", "hell"),
-    ("tiefsee", "links", "geplant", "hell"),
-    ("album", "rechts", "geplant", "hell"),
+    ("arbeit", "rechts", "arbeit", "dunkel"),
+    ("ixi", "links", "geplant", "hell"),
+    ("tiefsee", "rechts", "geplant", "hell"),
+    ("album", "links", "geplant", "hell"),
 ]
 # Kleine Änderungen, lose neben den Halten (Seite gegenüber der Karte)
 LOSE = {
-    "v091": ["m_ueber", "m_neu"],
+    "ixi": ["m_ueber", "m_neu"],
     "tiefsee": ["design", "menue"],
-    "album": ["tiere"],
-    "ixi": ["shop"],
+    "album": ["tiere", "shop"],
 }
 
 T = {
@@ -55,11 +55,13 @@ T = {
                       punkte=["Neues Tutorial für den Start",
                               "Diamanten neu verteilt: mehr für die Zeit in Missionen",
                               "Kleine Fehlerbehebungen und abgeschnittene Ränder behoben"]),
+            arbeit=dict(kopf="In Arbeit", titel="Daran wird aktuell gearbeitet",
+                        punkte=[("Technischer Umbau der Unterwasserwelt", "Der Wechsel zwischen Gesamtansicht und Nahansicht wird fließend, und die Welt wirkt dadurch lebendiger."),
+                                ("Bessere Framerate", "Wir beseitigen Ressourcenfresser, damit die App flüssiger läuft.")]),
             tiefsee=dict(ver="Groß", titel="Die Tiefsee",
                          text="Zehn neue Reihen, 11 bis 20, in einer dunklen, leuchtenden Welt. Dazu zehn neue Tiere, von der Yetikrabbe bis zum Anglerfisch."),
             album=dict(ver="Groß", titel="Das Sammelalbum",
-                       text="Sammelkarten statt Trophäen. Zu jedem Reihentier gibt es Karten in drei Tempostufen, auf denen Ixi mit dem Tier um die Wette rennt.",
-                       karten=["Kopf an Schere", "Überholspur", "Tschüss, Scherenfreund!"]),
+                       text="Sammelkarten statt Trophäen. Zu jedem Reihentier gibt es fünf Karten, die kleine Geschichten über Freundschaft und Vertrauen erzählen."),
             ixi=dict(ver="Groß", titel="Ixi wird lebendig",
                      text="Der Ixilotl-Character bekommt eigene Animationen: Er schwimmt, jubelt und überlegt mit und reagiert auf das, was das Kind gerade tut."),
         ),
@@ -98,11 +100,13 @@ T = {
                       punkte=["A new tutorial for getting started",
                               "Diamonds redistributed: more for time spent in missions",
                               "Small bug fixes and cut-off edges fixed"]),
+            arbeit=dict(kopf="Work in progress", titel="What we are working on right now",
+                        punkte=[("Technical rebuild of the underwater world", "Switching between the overview and the close-up becomes seamless, which makes the world feel more alive."),
+                                ("Better frame rate", "We are removing resource hogs so the app runs more smoothly.")]),
             tiefsee=dict(ver="Big", titel="The deep sea",
                          text="Ten new tables, 11 to 20, in a dark, glowing world. Plus ten new animals, from the yeti crab to the anglerfish."),
             album=dict(ver="Big", titel="The collector's album",
-                       text="Collector cards instead of trophies. Every table animal gets cards in three speed levels, showing Ixi racing the animal.",
-                       karten=["Claw to head", "Overtaking lane", "Bye, claw friend!"]),
+                       text="Collector cards instead of trophies. Every table animal gets five cards that tell small stories about friendship and trust."),
             ixi=dict(ver="Big", titel="Ixi comes alive",
                      text="The Ixilotl character gets animations of its own: it swims, cheers and thinks along, and reacts to what your child is doing."),
         ),
@@ -131,6 +135,12 @@ def karte_alt(t, hid, d, zustand):
             f'<h2>{e(d["titel"])}</h2><p class="neu-t">{e(t["neu"])}</p><ul class="neu">{punkte}</ul></article>')
 
 
+def karte_arbeit(t, hid, d):
+    punkte = "".join(f"<li><strong>{e(a)}</strong><span>{e(b)}</span></li>" for a, b in d["punkte"])
+    return (f'<article class="karte karte--arbeit"><div class="karte__kopf"><span class="ver ver--arbeit">{e(d["kopf"])}</span></div>'
+            f'<h2>{e(d["titel"])}</h2><ul class="arbeit">{punkte}</ul></article>')
+
+
 def karte_gross(t, hid, d):
     p = t["pfad"] + "images/roadmap/"
     a = t["alt"]
@@ -146,7 +156,7 @@ def karte_gross(t, hid, d):
         reihe = [("1", "k1"), ("3", "k2"), ("2", "k3")]
         figs = "".join(
             f'<figure class="sk sk--{i + 1}"><img src="{p}album-{n}.webp" alt="{e(a[k])}" loading="lazy" width="560" height="270">'
-            f'<figcaption>{e(d["karten"][i])}</figcaption></figure>' for i, (n, k) in enumerate(reihe))
+            f'</figure>' for i, (n, k) in enumerate(reihe))
         bild = f'<div class="bild-album">{figs}</div>'
     else:
         bild = (f'<div class="bild-ixi"><img class="ix ix--1" src="{p}ixi-2.webp" alt="{e(a["ixi2"])}" loading="lazy" width="343" height="342">'
@@ -160,7 +170,12 @@ def seite(sprache):
     halte = ""
     for hid, seite_, zustand, linie in HALTE:
         d = t["halte"][hid]
-        karte = karte_alt(t, hid, d, zustand) if zustand in ("fertig", "jetzt") else karte_gross(t, hid, d)
+        if zustand == "arbeit":
+            karte = karte_arbeit(t, hid, d)
+        elif zustand in ("fertig", "jetzt"):
+            karte = karte_alt(t, hid, d, zustand)
+        else:
+            karte = karte_gross(t, hid, d)
         halte += (f'<section class="halt halt--{seite_} halt--{zustand} linie--{linie}" id="{hid}">'
                   f'<div class="halt__karte">{karte}</div><span class="halt__punkt" aria-hidden="true"></span>'
                   f'<div class="halt__lose">{lose_html(t, hid)}</div></section>\n')

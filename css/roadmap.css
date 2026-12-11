@@ -60,7 +60,7 @@
   content: ""; position: absolute; top: 34px; bottom: -34px; left: 50%; width: 0; transform: translateX(-50%);
   border-left: 4px solid var(--linie);
 }
-.halt--geplant::before, .halt--jetzt::before { border-left-style: dashed; }
+.halt--geplant::before, .halt--jetzt::before, .halt--arbeit::before { border-left-style: dashed; }
 .halt--jetzt::before { border-left-style: dashed; }
 .halt:nth-last-of-type(2)::before { bottom: -52px; }
 
@@ -77,6 +77,7 @@
 .halt--fertig .halt__punkt::after { content: ""; position: absolute; left: 7px; top: 2px; width: 6px; height: 12px;
   border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(40deg); }
 .halt--jetzt .halt__punkt { background: var(--action); border-color: #fff; box-shadow: 0 0 0 3px var(--action); }
+.halt--arbeit .halt__punkt { background: #f2a93b; border-color: #fff; box-shadow: 0 0 0 3px #f2a93b; }
 .halt--geplant .halt__punkt { background: #14295f; border-color: #fff; }
 
 /* ---------- Karten ---------- */
@@ -97,6 +98,18 @@
 .neu li { position: relative; padding: 5px 0 5px 24px; max-width: none; line-height: 1.45; }
 .neu li::before { content: "+"; position: absolute; left: 0; top: 4px; font: 700 18px/1.4 var(--display); color: #2a9d8f; }
 .karte--jetzt .neu li::before { color: var(--action); }
+
+/* Daran wird aktuell gearbeitet */
+.karte--arbeit { background: #fff7e6; border: 3px dashed #e8a24a; box-shadow: 0 10px 30px rgba(16, 26, 60, .14); }
+.ver--arbeit { font: 700 13px/1 var(--text); letter-spacing: .03em; background: #f2a93b; color: #3a2400; padding: 8px 13px; }
+.arbeit { list-style: none; margin: 4px 0 0; padding: 0; }
+.arbeit li { max-width: none; padding: 12px 0 12px 30px; position: relative; border-top: 1px solid rgba(232, 162, 74, .45); }
+.arbeit li:first-child { border-top: 0; padding-top: 4px; }
+.arbeit li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: #f2a93b; animation: puls2 2.4s ease-in-out infinite; }
+.arbeit li:first-child::before { top: 10px; }
+.arbeit strong { display: block; font: 700 17px/1.35 var(--text); }
+.arbeit span { display: block; color: var(--muted); margin-top: 2px; }
+@keyframes puls2 { 0%, 100% { box-shadow: 0 0 0 0 rgba(242, 169, 59, .55); } 50% { box-shadow: 0 0 0 7px rgba(242, 169, 59, 0); } }
 
 /* große Karten: Bild oben, dunkel */
 .karte--gross { padding: 0; overflow: hidden; background: #0f2257; color: #fff; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
@@ -161,7 +174,7 @@
 @keyframes schweben { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 @keyframes puls { 0%, 100% { box-shadow: 0 0 0 0 rgba(196, 48, 42, .45); } 50% { box-shadow: 0 0 0 7px rgba(196, 48, 42, 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .tt, .ix, .chip, .pill, .mk, .blase { animation: none; }
+  .tt, .ix, .chip, .pill, .mk, .blase, .arbeit li::before { animation: none; }
   .js .halt, .js .ziel { opacity: 1; transform: none; transition: none; }
 }
 
