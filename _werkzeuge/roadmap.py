@@ -12,9 +12,9 @@ HALTE = [
     ("v08", "links", "fertig", "dunkel"),
     ("v09", "rechts", "fertig", "dunkel"),
     ("v091", "links", "jetzt", "dunkel"),
-    ("tiefsee", "rechts", "geplant", "hell"),
-    ("album", "links", "geplant", "hell"),
     ("ixi", "rechts", "geplant", "hell"),
+    ("tiefsee", "links", "geplant", "hell"),
+    ("album", "rechts", "geplant", "hell"),
 ]
 # Kleine Änderungen, lose neben den Halten (Seite gegenüber der Karte)
 LOSE = {
@@ -26,11 +26,11 @@ LOSE = {
 
 T = {
     "de": dict(
-        lang="de", titel="Der Fahrplan zur 1.0 – Ixilotl",
-        desc="Der Fahrplan von Ixilotl: was seit Version 0.8 neu dazugekommen ist und was bis zur 1.0 kommt: die Tiefsee, das Sammelalbum und ein animierter Ixi.",
+        lang="de", titel="Kommende Updates – Ixilotl",
+        desc="Kommende Updates für Ixilotl: was seit Version 0.8 neu dazugekommen ist und was bis zur 1.0 kommt: die Tiefsee, das Sammelalbum und ein animierter Ixi.",
         pfad="../", canon="https://ixilotl.de/roadmap/", alt_lang="en", alt_href="../en/roadmap/", alt_text="English",
         skip="Zum Inhalt", play="Bei Google Play laden", zurueck="&larr; Zurück zu ixilotl.de",
-        h1="Der Fahrplan zur 1.0",
+        h1="Kommende Updates", eyebrow="Roadmap",
         lead="Ixilotl bekommt regelmäßig Updates. Besitzer der Vollversion erhalten alles davon ohne Aufpreis.",
         hinweis="Die bunten Schilder am Rand sind die kleineren Änderungen, die nebenbei kommen.",
         stand="Vergangenes ist mit Datum eingetragen. Alles, was noch kommt, ist geplant, aber weder zeitlich noch inhaltlich zugesagt. Stand: 11. Dezember 2026",
@@ -69,11 +69,11 @@ T = {
                  k1="Ixi und die Krabbe rennen gleichauf", k2="Ixi zieht an der erstaunten Krabbe vorbei", k3="Ixi ist weit vorne, die Krabbe schaut bewundernd hinterher"),
     ),
     "en": dict(
-        lang="en", titel="The road to 1.0 – Ixilotl",
-        desc="The Ixilotl roadmap: what has been added since version 0.8 and what comes before 1.0: the deep sea, the collector's album and an animated Ixi.",
+        lang="en", titel="Upcoming updates – Ixilotl",
+        desc="Upcoming Ixilotl updates: what has been added since version 0.8 and what comes before 1.0: the deep sea, the collector's album and an animated Ixi.",
         pfad="../../", canon="https://ixilotl.de/en/roadmap/", alt_lang="de", alt_href="../../roadmap/", alt_text="Deutsch",
         skip="Skip to content", play="Get it on Google Play", zurueck="&larr; Back to ixilotl.de",
-        h1="The road to 1.0",
+        h1="Upcoming updates", eyebrow="Roadmap",
         lead="Ixilotl gets regular updates. Owners of the full version receive all of them at no extra cost.",
         hinweis="The coloured tags at the edge are the smaller changes that arrive along the way.",
         stand="Things that have happened carry a date. Everything still to come is planned, but neither the timing nor the content is promised. As of 11 December 2026",
@@ -190,10 +190,19 @@ def seite(sprache):
 
 <main id="inhalt" class="fahrplan-seite">
 <a class="zurueck" href="{"../" if sprache == "de" else "../"}">{t["zurueck"]}</a> · <a class="zurueck" href="{t["alt_href"]}" lang="{t["alt_lang"]}">{e(t["alt_text"])}</a>
-<h1>{e(t["h1"])}</h1>
-<p class="lead">{e(t["lead"])}</p>
-<p class="lead lead--klein">{e(t["hinweis"])}</p>
-<p class="stand">{e(t["stand"])}</p>
+<header class="meer-kopf">
+  <div class="meer-kopf__text"><span class="eyebrow">{e(t["eyebrow"])}</span><h1>{e(t["h1"])}</h1>
+  <p class="meer-kopf__lead">{e(t["lead"])}</p></div>
+  <div class="meer-kopf__bild" aria-hidden="true">
+    <img class="mk mk--ixi" src="{t["pfad"]}images/roadmap/ixi-2.webp" alt="" width="343" height="342">
+    <img class="mk mk--clown" src="{t["pfad"]}images/roadmap/hero-clownfisch.webp" alt="" width="260" height="169">
+    <img class="mk mk--qualle" src="{t["pfad"]}images/roadmap/hero-qualle.webp" alt="" width="260" height="252">
+    <img class="mk mk--kugel" src="{t["pfad"]}images/roadmap/hero-kugelfisch.webp" alt="" width="260" height="190">
+    <img class="mk mk--krebs" src="{t["pfad"]}images/roadmap/hero-krebs.webp" alt="" width="260" height="203">
+    <span class="blase b1"></span><span class="blase b2"></span><span class="blase b3"></span><span class="blase b4"></span><span class="blase b5"></span>
+  </div>
+</header>
+<p class="stand stand--vor">{e(t["hinweis"])} {e(t["stand"])}</p>
 
 <div class="fahrplan">
 {halte}<section class="ziel"><span class="ziel__punkt" aria-hidden="true">1.0</span><h2>{e(t["ziel_h"])}</h2><p>{e(t["ziel_t"])}</p></section>
