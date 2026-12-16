@@ -32,8 +32,9 @@
 .sozial h2 { margin-top: 20px; }
 .sozial__liste { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .sozial__liste li { max-width: none; }
-.sozial__liste a { display: inline-flex; flex-direction: column; min-height: 56px; justify-content: center; padding: 8px 18px; border-radius: 18px; background: var(--bg); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); transition: transform .15s; }
+.sozial__liste a { display: inline-grid; grid-template-columns: auto auto; column-gap: 12px; align-items: center; justify-content: start; min-height: 56px; justify-content: center; padding: 8px 18px; border-radius: 18px; background: var(--bg); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); transition: transform .15s; }
 .sozial__liste a:hover { transform: translateY(-2px); }
+.sozial__liste svg { grid-row: 1 / span 2; }
 .sozial__liste strong { font: 700 16px/1.2 var(--text); }
 .sozial__liste span { color: var(--muted); font-size: 14px; line-height: 1.3; }
 .teilen { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
