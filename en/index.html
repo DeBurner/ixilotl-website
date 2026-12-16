@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="../assets/motion/motion.css">
 <link rel="stylesheet" href="../assets/layout/layout.css">
 <link rel="stylesheet" href="../assets/icons/icon.css">
+<link rel="stylesheet" href="../css/folge.css">
 <style>
 :root {
   --p-bg: #f6fafb; --p-surface: #e4f2f4; --p-ink: #101a3c; --p-muted: #3b4664;
@@ -126,6 +127,16 @@
      Bilder: Screenshots der App 0.9.0 (ixi_grafik/store_bilder), Startbild mit _werkzeuge/hero_bild.py gebaut. -->
 
 <header class="nav nav--centre">
+  <div class="folge">
+    <a class="folge__studio" href="../studio/">From <span>Sumpfsoftwarestudio</span></a>
+    <div class="folge__links" role="group" aria-label="Accounts and sharing">
+      <a href="https://www.instagram.com/sumpfsoftwarestudio/" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@ixilotl" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/search/top?q=Sebastian%20Buhl" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@sumpfsoftwarestudio" rel="noopener">Threads</a>
+      <button type="button" class="folge__teilen" data-teilen data-url="https://ixilotl.de/en/" data-text="Ixilotl: times tables game for children, no ads and no account" data-ok="Copied">Share</button>
+    </div>
+  </div>
   <div class="wrap nav__bar">
     <a class="skip-link" href="#inhalt">Skip to content</a>
     <a class="nav__logo" href="#top"><img src="../images/neu/ixi.png" alt="" width="32" height="32">Ixilotl</a>
@@ -388,6 +399,7 @@
 </nav>
 
 <script type="module" src="../assets/system.js"></script>
+<script src="../assets/studio.js" defer></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
 </body>
