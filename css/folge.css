@@ -14,7 +14,8 @@
   background: var(--p-ink, #101a3c); color: #fff; border: 0; font: inherit; }
 .folge__teilen:hover { filter: brightness(1.25); }
 .folge a:focus-visible, .folge button:focus-visible { outline: 2px solid var(--p-action, #c4302a); outline-offset: 2px; }
-@media (max-width: 559px) { @media (max-width: 350px) { .folge__label { display: none; } }
+@media (max-width: 559px) { .folge { justify-content: center; font-size: 12.5px; } }
+@media (max-width: 350px) { .folge__label { display: none; } }
 /* Menüpunkt "Sumpfsoftwarestudio": Spalten nach Inhalt, bei mittleren Breiten enger gesetzt, damit nichts überlappt */
 @media (min-width: 1024px) {
   .nav--centre .nav__bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); }
