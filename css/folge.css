@@ -2,13 +2,10 @@
 :root { --folge: 32px; --nav: calc(72px + var(--folge)); }
 @media (max-width: 639px) { :root { --nav: calc(56px + var(--folge)); } }
 .nav { padding-top: var(--folge); }
-.folge { position: absolute; top: 0; left: 0; right: 0; height: var(--folge); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+.folge { position: absolute; top: 0; left: 0; right: 0; height: var(--folge); display: flex; align-items: center; justify-content: flex-end; gap: 12px;
   padding: 0 clamp(12px, 3vw, 24px); background: #e9f3f8; color: var(--p-ink, #101a3c); border-bottom: 1px solid rgba(16, 26, 60, .08);
   font: 600 13px/1 var(--font-text, system-ui, sans-serif); }
 .folge a { color: inherit; text-decoration: none; }
-.folge__studio { white-space: nowrap; opacity: .85; }
-.folge__studio span { opacity: .75; }
-.folge__studio:hover { text-decoration: underline; text-underline-offset: 3px; }
 .folge__links { display: flex; align-items: center; gap: 4px; }
 .folge__label { margin-right: 6px; white-space: nowrap; color: var(--p-muted, #3b4664); }
 .folge__links > a { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; opacity: .8; transition: opacity .15s, background .15s; }
@@ -17,8 +14,7 @@
   background: var(--p-ink, #101a3c); color: #fff; border: 0; font: inherit; }
 .folge__teilen:hover { filter: brightness(1.25); }
 .folge a:focus-visible, .folge button:focus-visible { outline: 2px solid var(--p-action, #c4302a); outline-offset: 2px; }
-@media (max-width: 559px) { .folge__studio { display: none; } .folge { justify-content: center; font-size: 12.5px; } }
-@media (max-width: 350px) { .folge__label { display: none; } }
+@media (max-width: 559px) { @media (max-width: 350px) { .folge__label { display: none; } }
 /* Menüpunkt "Sumpfsoftwarestudio": Spalten nach Inhalt, bei mittleren Breiten enger gesetzt, damit nichts überlappt */
 @media (min-width: 1024px) {
   .nav--centre .nav__bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); }
