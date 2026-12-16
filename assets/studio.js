@@ -3,7 +3,7 @@
   var b = document.querySelector("[data-teilen]");
   if (!b) return;
   var m = document.querySelector("[data-teilen-meldung]");
-  function sag(t) { if (!m) { if (!b.dataset.o) b.dataset.o = b.textContent; var o = b.dataset.o; b.textContent = t; clearTimeout(sag.t); sag.t = setTimeout(function () { b.textContent = o; }, 3000); return; } if (m) { m.textContent = t; clearTimeout(sag.t); sag.t = setTimeout(function () { m.textContent = ""; }, 6000); } }
+  function sag(t) { if (!m) { var x = b.querySelector("[data-teilen-text]") || b; if (!b.dataset.o) b.dataset.o = x.textContent; x.textContent = t; clearTimeout(sag.t); sag.t = setTimeout(function () { x.textContent = b.dataset.o; }, 3000); return; } if (m) { m.textContent = t; clearTimeout(sag.t); sag.t = setTimeout(function () { m.textContent = ""; }, 6000); } }
   b.addEventListener("click", function () {
     var d = { title: document.title, text: b.getAttribute("data-text") || "", url: b.getAttribute("data-url") || location.href };
     if (navigator.share) {
