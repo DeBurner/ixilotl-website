@@ -9,8 +9,7 @@
 .studio h2 { margin-top: 56px; }
 .kacheln { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .kacheln li { max-width: none; }
-.kachel { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px; background: var(--surface); border-radius: 24px; text-decoration: none; transition: transform .15s; }
-.kachel:hover { transform: translateY(-2px); }
+.kachel { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px; background: var(--surface); border-radius: 24px; }
 .kachel__ic { width: 48px; height: 48px; border-radius: 15px; background: var(--ink); display: grid; place-items: center; margin-bottom: 10px; }
 .kachel__ic svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .kachel strong { font: 500 21px/1.2 var(--display); }
